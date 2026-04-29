@@ -1,0 +1,22 @@
+digraph TaskGraph {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+  "bootstrap" [label="bootstrap\nP1\n300ms"];
+  "lint" [label="lint\nP2\n400ms"];
+  "compile-core" [label="compile-core\nP1\n900ms"];
+  "compile-ui" [label="compile-ui\nP3\n700ms"];
+  "unit-tests" [label="unit-tests\nP1\n800ms"];
+  "package" [label="package\nP2\n500ms"];
+  "integration-tests" [label="integration-tests\nP2\n1000ms"];
+  "deploy" [label="deploy\nP1\n600ms"];
+  "bootstrap" -> "lint";
+  "bootstrap" -> "compile-core";
+  "bootstrap" -> "compile-ui";
+  "compile-core" -> "unit-tests";
+  "compile-core" -> "package";
+  "compile-ui" -> "package";
+  "package" -> "integration-tests";
+  "unit-tests" -> "integration-tests";
+  "integration-tests" -> "deploy";
+  "lint" -> "deploy";
+}

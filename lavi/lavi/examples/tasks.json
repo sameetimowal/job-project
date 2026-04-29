@@ -1,0 +1,60 @@
+{
+  "tasks": [
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap workspace",
+      "priority": 1,
+      "depends_on": [],
+      "duration_ms": 300
+    },
+    {
+      "id": "lint",
+      "name": "Static analysis",
+      "priority": 2,
+      "depends_on": ["bootstrap"],
+      "duration_ms": 400
+    },
+    {
+      "id": "compile-core",
+      "name": "Compile core library",
+      "priority": 1,
+      "depends_on": ["bootstrap"],
+      "duration_ms": 900
+    },
+    {
+      "id": "compile-ui",
+      "name": "Compile UI module",
+      "priority": 3,
+      "depends_on": ["bootstrap"],
+      "duration_ms": 700
+    },
+    {
+      "id": "unit-tests",
+      "name": "Run unit tests",
+      "priority": 1,
+      "depends_on": ["compile-core"],
+      "duration_ms": 800
+    },
+    {
+      "id": "package",
+      "name": "Package artifacts",
+      "priority": 2,
+      "depends_on": ["compile-core", "compile-ui"],
+      "duration_ms": 500
+    },
+    {
+      "id": "integration-tests",
+      "name": "Run integration tests",
+      "priority": 2,
+      "depends_on": ["package", "unit-tests"],
+      "duration_ms": 1000
+    },
+    {
+      "id": "deploy",
+      "name": "Deploy build",
+      "priority": 1,
+      "depends_on": ["integration-tests", "lint"],
+      "duration_ms": 600
+    }
+  ]
+}

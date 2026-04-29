@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    {
+      "id": "prepare",
+      "name": "Prepare environment",
+      "priority": 1,
+      "depends_on": [],
+      "duration_ms": 250
+    },
+    {
+      "id": "download-data",
+      "name": "Download dataset",
+      "priority": 1,
+      "depends_on": ["prepare"],
+      "duration_ms": 450,
+      "fail_probability": 0.75
+    },
+    {
+      "id": "train",
+      "name": "Train model",
+      "priority": 2,
+      "depends_on": ["download-data"],
+      "duration_ms": 900
+    },
+    {
+      "id": "report",
+      "name": "Publish report",
+      "priority": 1,
+      "depends_on": ["train"],
+      "duration_ms": 300
+    }
+  ]
+}
